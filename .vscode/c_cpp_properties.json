@@ -1,0 +1,29 @@
+{
+    "configurations": [
+        {
+            "name": "MacOS",
+            "includePath": [
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/../llama.cpp/include",
+                "${workspaceFolder}/../llama.cpp/ggml/include",
+                "${workspaceFolder}/../llama.cpp/common",
+                "${env:HOME}/Qt/6.11.0/macos/lib/QtCore.framework/Headers",
+                "${env:HOME}/Qt/6.11.0/macos/lib/QtQuick.framework/Headers",
+                "${env:HOME}/Qt/6.11.0/macos/lib/QtQml.framework/Headers",
+                "${env:HOME}/Qt/6.11.0/macos/lib/QtGui.framework/Headers",
+                "${env:HOME}/Qt/6.11.0/macos/lib/QtNetwork.framework/Headers",
+                "${env:HOME}/Qt/6.11.0/macos/lib/QtWidgets.framework/Headers"
+            ],
+            "defines": [],
+            "cppStandard": "c++20",
+            "macFrameworkPath": [
+                "${env:HOME}/Qt/6.11.0/macos/lib"
+            ],
+            "browse": {
+                "limitSymbolsToIncludedHeaders": true
+            },
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json"
+        }
+    ],
+    "version": 4
+}

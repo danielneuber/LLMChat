@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run cmake",
+            "type": "shell",
+            "command": "cmake .",
+            "group": "build"
+        },
+        {
+            "label": "Run llm-hmi-chat",
+            "type": "shell",
+            "command": "make && ./llm-hmi-chat",
+            "group": "build"
+        }
+    ]
+}

@@ -1,0 +1,251 @@
+{
+    // This section defines the folders used by the workspace
+    // Add a new folder:
+    //  - Add it to the section
+    //  - Exclude it from "settings.files.exclude" to exclude it from the "Base" folder
+    "folders": [
+        {
+            "name": "llm-hmi-chat",
+            "path": "."
+        }
+    ],
+    "launch": {
+        "configurations": [
+            // Debug configurations for cmake targets
+            {
+                "name": "Debug cmake target",
+                "type": "cppdbg",
+                "request": "launch",
+                "program": "${command:cmake.launchTargetPath}",
+                "args": [],
+                "cwd": "${command:cmake.buildDirectory}/bin",
+                "MIMode": "gdb",
+                "setupCommands": [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    }
+                ]
+            },
+            {
+                "name": "Debug cmake target in external console",
+                "type": "cppdbg",
+                "request": "launch",
+                "program": "${command:cmake.launchTargetPath}",
+                "args": [],
+                "cwd": "${command:cmake.buildDirectory}/bin",
+                "externalConsole": true,
+                "MIMode": "gdb",
+                "setupCommands": [
+                    {
+                        "description": "Enable pretty-printing for gdb",
+                        "text": "-enable-pretty-printing",
+                        "ignoreFailures": true
+                    }
+                ]
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Run cmake",
+                "type": "shell",
+                "command": "cmake .",
+                "args": [],
+                "group": "none",
+                "options": {
+                    "statusbar": {
+                        "hide": false
+                    },
+                    "cwd": "${command:cmake.buildDirectory}/bin"
+                },
+                "problemMatcher": []
+            }
+        ],
+        "inputs": []
+    },
+    "settings": {
+        "C_Cpp.default.includePath": [
+            "${workspaceFolder}/**",
+            "${userHome}/.docker-build-scripts/conan_cache/.conan/data/**",
+            "${userHome}/Developer/AI/llama.cpp/include",
+            "${userHome}/Developer/AI/llama.cpp/ggml/include",
+            "${userHome}/Developer/AI/llama.cpp/common"
+        ],
+        // General CMake settings
+        "cmake.sourceDirectory": "${workspaceFolder}",
+        "cmake.cmakePath": "/usr/bin/cmake",
+        "cmake.ctestPath": "/usr/bin/ctest",
+        "cmake.parallelJobs": 0, // auto detect
+        "cmake.ctest.parallelJobs": 0, // same as cmake.parallelJobs
+        "cmake.generator": "Ninja",
+        "cmake.buildDirectory": "${workspaceFolder}/build-output/${buildKit}-${buildType}-${generator}",
+        "cmake.installPrefix": "install/${buildKit}-${buildType}-${generator}",
+        "cmake.buildBeforeRun": true,
+        "cmake.saveBeforeBuild": true,
+        "cmake.configureOnEdit": false,
+        "cmake.configureOnOpen": false,
+        "cmake.clearOutputBeforeBuild": true,
+        "cmake.enabledOutputParsers": [
+            "cmake",
+            "gcc",
+            "gnuld"
+        ],
+        "cmake.debugConfig": {
+            "cwd": "${command:cmake.buildDirectory}/latest/usr/bin",
+            "args": []
+        },
+        "cmake.ctestArgs": [
+            "--output-on-failure"
+        ],
+        "cmake.statusbar.advanced": {
+            "launchTarget": {
+                "visibility": "default"
+            },
+            "launch": {
+                "visibility": "hidden" // Use the Run task
+            },
+            "ctest": {
+                "color": true,
+                "visibility": "default"
+            },
+            "status": {
+                "visibility": "default"
+            },
+        },
+        "cmake.statusbar.visibility": "compact",
+        "cmake.copyCompileCommands": "${workspaceFolder}/build-output/latest/compile_commands.json",
+        "C_Cpp.default.compileCommands": "${workspaceFolder}/build-output/latest/compile_commands.json",
+        // Handle spaces and newlines
+        "files.insertFinalNewline": true,
+        "files.trimFinalNewlines": true,
+        "files.trimTrailingWhitespace": true,
+        "cmake.autoSelectActiveFolder": false,
+        // Folder and search excludes
+        "files.exclude": {
+            // General
+            "**/.git": true,
+            "**/.svn": true,
+            "**/.hg": true,
+            "**/CVS": true,
+            "**/.DS_Store": true,
+            // Exclude from "Base" folder
+            "siemens": true,
+            "neff": true,
+            "bosch": true,
+        },
+        // Auto generated
+        "files.associations": {
+            "cctype": "cpp",
+            "clocale": "cpp",
+            "cmath": "cpp",
+            "cstdarg": "cpp",
+            "cstddef": "cpp",
+            "cstdio": "cpp",
+            "cstdlib": "cpp",
+            "cstring": "cpp",
+            "ctime": "cpp",
+            "cwchar": "cpp",
+            "cwctype": "cpp",
+            "array": "cpp",
+            "atomic": "cpp",
+            "strstream": "cpp",
+            "*.tcc": "cpp",
+            "bitset": "cpp",
+            "chrono": "cpp",
+            "cinttypes": "cpp",
+            "codecvt": "cpp",
+            "complex": "cpp",
+            "condition_variable": "cpp",
+            "cstdint": "cpp",
+            "deque": "cpp",
+            "list": "cpp",
+            "unordered_map": "cpp",
+            "vector": "cpp",
+            "exception": "cpp",
+            "algorithm": "cpp",
+            "filesystem": "cpp",
+            "functional": "cpp",
+            "optional": "cpp",
+            "ratio": "cpp",
+            "string_view": "cpp",
+            "system_error": "cpp",
+            "tuple": "cpp",
+            "type_traits": "cpp",
+            "fstream": "cpp",
+            "initializer_list": "cpp",
+            "iomanip": "cpp",
+            "iosfwd": "cpp",
+            "iostream": "cpp",
+            "istream": "cpp",
+            "limits": "cpp",
+            "memory": "cpp",
+            "mutex": "cpp",
+            "new": "cpp",
+            "ostream": "cpp",
+            "numeric": "cpp",
+            "sstream": "cpp",
+            "stdexcept": "cpp",
+            "streambuf": "cpp",
+            "thread": "cpp",
+            "cfenv": "cpp",
+            "utility": "cpp",
+            "typeindex": "cpp",
+            "typeinfo": "cpp",
+            "iterator": "cpp",
+            "map": "cpp",
+            "memory_resource": "cpp",
+            "random": "cpp",
+            "set": "cpp",
+            "string": "cpp",
+            "__bit_reference": "cpp",
+            "__config": "cpp",
+            "__debug": "cpp",
+            "__errc": "cpp",
+            "__functional_base": "cpp",
+            "__hash_table": "cpp",
+            "__locale": "cpp",
+            "__mutex_base": "cpp",
+            "__node_handle": "cpp",
+            "__nullptr": "cpp",
+            "__split_buffer": "cpp",
+            "__string": "cpp",
+            "__threading_support": "cpp",
+            "__tree": "cpp",
+            "__tuple": "cpp",
+            "bit": "cpp",
+            "ios": "cpp",
+            "locale": "cpp",
+            "queue": "cpp",
+            "stack": "cpp",
+            "unordered_set": "cpp",
+            "regex": "cpp",
+            "csignal": "cpp",
+            "future": "cpp",
+            "compare": "cpp",
+            "variant": "cpp",
+            "*.ipp": "cpp",
+            "qnetworkconfigurationmanager": "cpp",
+            "qnetworkinterface": "cpp",
+            "valarray": "cpp",
+            "qabstractlistmodel": "cpp",
+            "forward_list": "cpp",
+            "qstring": "cpp",
+            "qqmlerror": "cpp",
+            "qvector": "cpp",
+            "qlist": "cpp",
+            "any": "cpp",
+            "concepts": "cpp",
+            "numbers": "cpp",
+            "semaphore": "cpp",
+            "stop_token": "cpp",
+            "qcommandlineparser": "cpp",
+            "qqmlcontext": "cpp",
+            "qqmlproperty": "cpp",
+            "qsignalspy": "cpp""qobject": "cpp"
+        }
+    }
+}
