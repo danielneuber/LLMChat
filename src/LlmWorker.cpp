@@ -48,7 +48,7 @@ void LlmWorker::loadModel(const QString& modelPath, int nCtx)
     }
 
     llama_context_params ctx_params = llama_context_default_params();
-    ctx_params.n_ctx = 2048;
+    ctx_params.n_ctx = nCtx;
     ctx_params.n_batch = 512;
     m_context = llama_init_from_model(m_model, ctx_params);
 
@@ -78,9 +78,9 @@ void LlmWorker::generate(const QString& prompt, int maxTokens)
 
     // Tokenisieren
     const llama_vocab* vocab = llama_model_get_vocab(m_model);
-    QByteArray utf8 = prompt.toUtf8();
+    const QByteArray utf8 = prompt.toUtf8();
     std::vector<llama_token> tokens(utf8.size() + 128);
-    int n = llama_tokenize(vocab, utf8.constData(), utf8.size(), tokens.data(), tokens.size(), true, true);
+    const int n = llama_tokenize(vocab, utf8.constData(), utf8.size(), tokens.data(), tokens.size(), true, true);
     tokens.resize(n);
 
     // Prefill
@@ -104,12 +104,12 @@ void LlmWorker::generate(const QString& prompt, int maxTokens)
         }
 
         char buf[256];
-        int len = llama_token_to_piece(vocab, id, buf, sizeof(buf), 0, true);
+        const int len = llama_token_to_piece(vocab, id, buf, sizeof(buf), 0, true);
         QString piece = QString::fromUtf8(buf, len);
         fullResponse += piece;
         emit tokenGenerated(piece);
 
-        llama_batch next = llama_batch_get_one(&id, 1);
+        const llama_batch next = llama_batch_get_one(&id, 1);
         llama_decode(m_context, next);
     }
 

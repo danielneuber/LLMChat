@@ -41,7 +41,7 @@ public:
 
     Q_INVOKABLE void loadModel(const QString& path, int nCtx = 2048);
     Q_INVOKABLE void send(const QString& userMessage);
-    Q_INVOKABLE void abort();
+    Q_INVOKABLE void abort() const;
     Q_INVOKABLE void clearHistory();
     Q_INVOKABLE void setSystemPrompt(const QString& prompt);
 
@@ -64,7 +64,7 @@ private slots:
     void onError(const QString& error);
 
 private:
-    QString buildPrompt(const QString& userMessage);
+    QString buildPrompt();
 
     QThread m_workerThread;
     std::unique_ptr<LlmWorker> m_worker = nullptr;

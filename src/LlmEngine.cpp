@@ -39,12 +39,12 @@ void LlmEngine::send(const QString& userMessage)
     emit busyChanged();
 
     m_chatHistory.append({ "user", userMessage });
-    QString prompt = buildPrompt(userMessage);
+    const QString prompt = buildPrompt();
     m_lastResponse.clear();
     emit requestGenerate(prompt, 512);
 }
 
-void LlmEngine::abort()
+void LlmEngine::abort() const
 {
     m_worker->abort();
 }
@@ -59,19 +59,19 @@ void LlmEngine::setSystemPrompt(const QString& prompt)
     m_systemPrompt = prompt;
 }
 
-QString LlmEngine::buildPrompt(const QString& userMessage)
+QString LlmEngine::buildPrompt()
 {
     QString prompt;
     prompt += "<|im_start|>system\n" + m_systemPrompt + "<|im_end|>\n";
-    for (const auto& msg : m_chatHistory)
+    for (const auto& [role, content] : m_chatHistory)
     {
-        prompt += "<|im_start|>" + msg.role + "\n" + msg.content + "<|im_end|>\n";
+        prompt += "<|im_start|>" + role + "\n" + content + "<|im_end|>\n";
     }
     prompt += "<|im_start|>assistant\n";
     return prompt;
 }
 
-void LlmEngine::onModelLoaded(bool success, const QString& info)
+void LlmEngine::onModelLoaded(const bool success, const QString& info)
 {
     m_modelLoaded = success;
     m_modelInfo = info;

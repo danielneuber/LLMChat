@@ -11,10 +11,10 @@ class LlmWorker : public QObject
 
 public:
     explicit LlmWorker(QObject* parent = nullptr);
-    ~LlmWorker();
+    ~LlmWorker() override;
 
 public slots:
-    void loadModel(const QString& modelPath, int nCtx);
+    void loadModel(const QString& modelPath, int nCtx = 2048);
     void generate(const QString& prompt, int maxTokens);
     void abort();
     void cleanup();
